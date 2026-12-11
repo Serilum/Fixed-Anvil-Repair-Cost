@@ -1,7 +1,7 @@
 package com.serilum.fixedanvilrepaircost;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
 import com.serilum.fixedanvilrepaircost.neoforge.config.IntegrateNeoForgeConfig;
 import com.serilum.fixedanvilrepaircost.neoforge.events.NeoForgeRepairEvent;
 import com.serilum.fixedanvilrepaircost.util.Reference;

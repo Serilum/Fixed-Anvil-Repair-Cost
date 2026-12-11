@@ -1,8 +1,8 @@
 package com.serilum.fixedanvilrepaircost;
 
-import com.natamus.collective.check.RegisterMod;
-import com.natamus.collective.check.ShouldLoadCheck;
-import com.natamus.collective.fabric.callbacks.CollectiveAnvilEvents;
+import com.serilum.collective.check.RegisterMod;
+import com.serilum.collective.check.ShouldLoadCheck;
+import com.serilum.collective.fabric.callbacks.CollectiveAnvilEvents;
 import com.serilum.fixedanvilrepaircost.events.RepairEvent;
 import com.serilum.fixedanvilrepaircost.util.Reference;
 import net.fabricmc.api.ModInitializer;
