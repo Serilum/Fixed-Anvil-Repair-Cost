@@ -40,38 +40,23 @@ public class RepairEvent {
 			return null;
 		}
 
-		int materialcost = ConfigHandler.repairCostMaterialAmount;
-		if (levelcost < 1 && materialcost < 1) {
+		return Util.getMaterialRepair(leftstack, rightstack);
+	}
+
+	public static Triplet<Integer, Integer, ItemStack> onVanillaMaterialRepair(ItemStack leftStack, ItemStack rightStack, int materialsUsedByVanilla) {
+		if (!leftStack.isDamaged()) {
 			return null;
 		}
 
-		if (materialcost > rightstack.getCount()) {
-			return new Triplet<>(levelcost, materialcost, ItemStack.EMPTY);
+		Item leftItem = leftStack.getItem();
+		if (leftItem.isValidRepairItem(leftStack, rightStack)) {
+			return null;
 		}
 
-		ItemStack newoutput = leftstack.copy();
-		int materialsused = materialcost;
-		if (materialcost >= 1) {
-			int currentdamage = leftstack.getDamageValue();
-			int maxdamage = leftstack.getMaxDamage();
-			int repairamount = (int)(maxdamage * ConfigHandler.percentRepairedPerAction);
-
-			currentdamage -= repairamount;
-			if (currentdamage < 0) {
-				currentdamage = 0;
-			}
-
-			newoutput.setDamageValue(currentdamage);
-		}
-		else {
-			materialsused = Util.repairPerVanillaMaterial(newoutput, rightstack.getCount());
+		if (!Util.isVanillaMaterialRepair(leftStack, rightStack, materialsUsedByVanilla)) {
+			return null;
 		}
 
-		int newlevelcost = levelcost;
-		if (levelcost < 1) {
-			newlevelcost = Util.getPriorWorkCost(leftstack, rightstack) + materialsused;
-		}
-
-		return new Triplet<>(newlevelcost, materialsused, newoutput);
+		return Util.getMaterialRepair(leftStack, rightStack);
 	}
 }
