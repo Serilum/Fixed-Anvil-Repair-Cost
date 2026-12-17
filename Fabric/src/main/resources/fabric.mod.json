@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "fixedanvilrepaircost",
-  "version": "4.0",
+  "version": "4.1",
 
   "name": "Fixed Anvil Repair Cost",
   "description": "Allows setting the level and material cost of repairing an item on an anvil to always be the same configurable amount and also allows setting how much percent is repaired.",
@@ -17,13 +17,14 @@
 
   "environment": "*",
   "entrypoints": { "main": [ "com.serilum.fixedanvilrepaircost.ModFabric" ], "modmenu": [ "com.serilum.fixedanvilrepaircost.fabric.config.IntegrateModMenu" ] },
+  "mixins": [ "fixedanvilrepaircost.mixins.json" ],
 
   "depends": {
     "fabricloader": ">=0.18.0",
     "fabric-api": "*",
     "minecraft": ">=26.3",
     "java": ">=25",
-    "collective": ">=8.69"
+    "collective": ">=9.2"
   },
 
   "custom": {
@@ -41,7 +42,6 @@
 	  "If you would like to contribute too, check out https://serilum.com/donate",
 	  " ",
 	  "Membership sponsors:",
-	  " AnyankaT",
 	  " aternosorg",
 	  " Cherriesaurus",
 	  " Linda Jansen",
